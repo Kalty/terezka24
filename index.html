@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="cs">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -66,8 +66,8 @@
 <div id="test" hidden>MODE TEST</div>
 <main>
   <div class="languages" role="group" id="languages" aria-label="Jazyk / Langue">
-    <button id="lang-cs" type="button" lang="cs" aria-pressed="true">Čeština</button>
-    <button id="lang-fr" type="button" lang="fr" aria-pressed="false">Français</button>
+    <button id="lang-cs" type="button" lang="cs" aria-pressed="false">Čeština</button>
+    <button id="lang-fr" type="button" lang="fr" aria-pressed="true">Français</button>
   </div>
   <header>
     <div class="ribbon" aria-hidden="true"></div>
@@ -209,7 +209,9 @@ const translatedIds = [
   "try", "scratch-tip", "gift-text", "skip", "account-label", "payment-title", "share-tip",
   "share-qr", "save-qr", "whatsapp", "sender"
 ];
-let language = params.get("lang") === "fr" ? "fr" : "cs";
+const defaultLanguage = testMode ? "cs" : "fr";
+const requestedLanguage = params.get("lang");
+let language = requestedLanguage === "cs" || requestedLanguage === "fr" ? requestedLanguage : defaultLanguage;
 let attempts = 0;
 
 function applyLanguage() {
@@ -242,8 +244,8 @@ byId("unlock-time").dateTime = CONFIG.unlockDateISO;
 for (const locale of ["cs", "fr"]) {
   byId("lang-" + locale).addEventListener("click", () => {
     language = locale;
-    if (locale === "fr") params.set("lang", "fr");
-    else params.delete("lang");
+    if (locale === defaultLanguage) params.delete("lang");
+    else params.set("lang", locale);
     const next = new URL(location.href);
     next.search = params.toString();
     history.replaceState(null, "", next);
