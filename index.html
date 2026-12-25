@@ -209,7 +209,7 @@ const translatedIds = [
   "try", "scratch-tip", "gift-text", "skip", "account-label", "payment-title", "share-tip",
   "share-qr", "save-qr", "whatsapp", "sender"
 ];
-const defaultLanguage = testMode ? "cs" : "fr";
+const defaultLanguage = "fr";
 const requestedLanguage = params.get("lang");
 let language = requestedLanguage === "cs" || requestedLanguage === "fr" ? requestedLanguage : defaultLanguage;
 let attempts = 0;
